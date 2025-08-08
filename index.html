@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEWELRY - Trang Sức Cao Cấp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F0F9FF; /* Màu nền xanh da trời nhạt */
+        }
+        h1, h2, h3, h4, h5, h6, .font-raleway {
+            font-family: 'Raleway', sans-serif;
+        }
+        .accent-color {
+            color: #EC4899; /* Màu hồng */
+        }
+        .bg-accent {
+            background-color: #EC4899; /* Màu hồng */
+        }
+        .bg-accent-hover:hover {
+             background-color: #DB2777; /* Màu hồng đậm hơn khi hover */
+        }
+        .text-accent-hover:hover {
+            color: #DB2777; /* Màu hồng đậm hơn khi hover */
+        }
+        .border-accent {
+            border-color: #EC4899; /* Màu hồng */
+        }
+        .hidden {
+            display: none;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        .product-card:hover .add-to-cart-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .add-to-cart-btn {
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-raleway tracking-wider nav-link" data-page="home">JEWELRY</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link text-accent-hover transition duration-300" data-page="home">Trang chủ</a>
+                <a href="#" class="nav-link text-accent-hover transition duration-300" data-page="shop">Cửa hàng</a>
+                <a href="#" class="nav-link text-accent-hover transition duration-300" data-page="about">Giới thiệu</a>
+                <a href="#" class="nav-link text-accent-hover transition duration-300" data-page="contact">Liên hệ</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="cart-button" class="relative text-accent-hover transition duration-300">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4">
+            <a href="#" class="block text-center py-2 nav-link" data-page="home">Trang chủ</a>
+            <a href="#" class="block text-center py-2 nav-link" data-page="shop">Cửa hàng</a>
+            <a href="#" class="block text-center py-2 nav-link" data-page="about">Giới thiệu</a>
+            <a href="#" class="block text-center py-2 nav-link" data-page="contact">Liên hệ</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <!-- Home Page -->
+        <section id="home-page">
+            <!-- Banner -->
+            <div class="bg-cover bg-center h-96 rounded-lg shadow-lg p-12 flex items-center" style="background-image: url('http://googleusercontent.com/file_content/1');">
+                <div class="text-white bg-black bg-opacity-30 p-6 rounded-lg">
+                    <h1 class="text-4xl font-bold font-raleway mb-4">Vẻ Đẹp Vượt Thời Gian</h1>
+                    <p class="mb-6 max-w-md">Khám phá bộ sưu tập trang sức tinh xảo, được chế tác từ những vật liệu cao cấp nhất.</p>
+                    <button class="bg-accent text-white font-bold py-3 px-6 rounded-lg shadow-md bg-accent-hover transition duration-300 nav-link" data-page="shop">Mua Sắm Ngay</button>
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <div class="mt-16">
+                <h2 class="text-3xl font-bold text-center font-raleway mb-8">Sản Phẩm Nổi Bật</h2>
+                <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products will be injected here by JS -->
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="mt-16">
+                <h2 class="text-3xl font-bold text-center font-raleway mb-8">Danh Mục Sản Phẩm</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                    <div class="relative rounded-lg overflow-hidden shadow-lg h-64 group">
+                        <img src="https://placehold.co/400x400/ffffff/333333?text=Day+Chuyen" alt="Dây chuyền" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Dây Chuyền</h3>
+                        </div>
+                    </div>
+                    <div class="relative rounded-lg overflow-hidden shadow-lg h-64 group">
+                        <img src="https://placehold.co/400x400/ffffff/333333?text=Nhan" alt="Nhẫn" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Nhẫn</h3>
+                        </div>
+                    </div>
+                    <div class="relative rounded-lg overflow-hidden shadow-lg h-64 group">
+                        <img src="https://placehold.co/400x400/ffffff/333333?text=Bong+Tai" alt="Bông tai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Bông Tai</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Promise -->
+            <div class="mt-16 bg-white p-12 rounded-lg shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <i data-lucide="gem" class="mx-auto h-12 w-12 accent-color"></i>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Vật Liệu Cao Cấp</h3>
+                        <p>Chúng tôi chỉ sử dụng vàng, bạc và đá quý có nguồn gốc rõ ràng.</p>
+                    </div>
+                    <div>
+                        <i data-lucide="hammer" class="mx-auto h-12 w-12 accent-color"></i>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Chế Tác Thủ Công</h3>
+                        <p>Mỗi sản phẩm là một tác phẩm nghệ thuật được tạo ra bởi các nghệ nhân lành nghề.</p>
+                    </div>
+                    <div>
+                        <i data-lucide="shield-check" class="mx-auto h-12 w-12 accent-color"></i>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Bảo Hành Trọn Đời</h3>
+                        <p>Cam kết chất lượng và sự hài lòng tuyệt đối cho khách hàng.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Shop Page -->
+        <section id="shop-page" class="hidden">
+            <h1 class="text-4xl font-bold text-center font-raleway mb-12">Cửa Hàng</h1>
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Filters -->
+                <aside class="w-full md:w-1/4 bg-white p-6 rounded-lg shadow-lg h-fit">
+                    <h3 class="text-xl font-bold mb-4">Bộ lọc</h3>
+                    <div class="mb-6">
+                        <label for="category-filter" class="font-semibold block mb-2">Danh mục</label>
+                        <select id="category-filter" class="w-full p-2 border rounded-md">
+                            <option value="all">Tất cả</option>
+                            <option value="Dây chuyền">Dây chuyền</option>
+                            <option value="Nhẫn">Nhẫn</option>
+                            <option value="Bông tai">Bông tai</option>
+                            <option value="Vòng tay">Vòng tay</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label for="price-filter" class="font-semibold block mb-2">Giá</label>
+                        <input type="range" id="price-filter" min="500000" max="10000000" step="100000" class="w-full">
+                        <div class="flex justify-between text-sm mt-1">
+                            <span>500K</span>
+                            <span id="price-value">10M</span>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="font-semibold block mb-2">Chất liệu</label>
+                        <div id="material-filter" class="space-y-2">
+                           <!-- Material checkboxes will be injected here -->
+                        </div>
+                    </div>
+                     <button id="reset-filters" class="w-full bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition duration-300">Xóa bộ lọc</button>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="w-full md:w-3/4">
+                    <div class="flex justify-between items-center mb-4">
+                        <p id="product-count">Hiển thị 12 sản phẩm</p>
+                        <select id="sort-by" class="p-2 border rounded-md">
+                            <option value="newest">Mới nhất</option>
+                            <option value="price-asc">Giá: Thấp đến cao</option>
+                            <option value="price-desc">Giá: Cao đến thấp</option>
+                        </select>
+                    </div>
+                    <div id="shop-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Products will be injected here by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section id="product-page" class="hidden">
+            <!-- Product details will be injected here -->
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="hidden bg-white p-8 md:p-12 rounded-lg shadow-lg">
+             <h1 class="text-4xl font-bold text-center font-raleway mb-8">Câu Chuyện Về JEWELRY</h1>
+             <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <img src="https://placehold.co/600x400/e0e0e0/333333?text=Xuong+Che+Tac" alt="Xưởng chế tác" class="rounded-lg shadow-md">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold font-raleway mb-4">Sứ Mệnh Của Chúng Tôi</h2>
+                    <p class="mb-4">Tại JEWELRY, chúng tôi tin rằng mỗi món trang sức không chỉ là một phụ kiện, mà còn là một câu chuyện, một kỷ niệm. Sứ mệnh của chúng tôi là tạo ra những tác phẩm nghệ thuật vượt thời gian, tôn vinh vẻ đẹp và cá tính riêng của mỗi người phụ nữ.</p>
+                    <p>Được thành lập vào năm 2020, JEWELRY khởi nguồn từ niềm đam mê với nghệ thuật chế tác thủ công và vẻ đẹp của những vật liệu quý giá. Chúng tôi tự hào mang đến những sản phẩm chất lượng, tinh xảo và đầy ý nghĩa.</p>
+                </div>
+             </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="hidden bg-white p-8 md:p-12 rounded-lg shadow-lg">
+            <h1 class="text-4xl font-bold text-center font-raleway mb-12">Liên Hệ Với Chúng Tôi</h1>
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-4">Thông tin liên hệ</h2>
+                    <p class="mb-2"><strong>Địa chỉ:</strong> 123 Đường ABC, Quận 1, TP. Hồ Chí Minh</p>
+                    <p class="mb-2"><strong>Điện thoại:</strong> (028) 3812 3456</p>
+                    <p class="mb-4"><strong>Email:</strong> support@jewelry.vn</p>
+                    <div class="h-64 md:h-80 rounded-lg overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.447176463989!2d106.69543041529943!3d10.777013992320767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f38f9ed8cb5%3A0x9b46222a369e4a3!2zQ2jhu6MgQuG6v24gVGjDoG5o!5e0!3m2!1svi!2s!4v1678886568123!5m2!1svi!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-4">Gửi tin nhắn cho chúng tôi</h2>
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block mb-1">Họ tên</label>
+                            <input type="text" id="name" class="w-full p-2 border rounded-md">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block mb-1">Email</label>
+                            <input type="email" id="email" class="w-full p-2 border rounded-md">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block mb-1">Nội dung</label>
+                            <textarea id="message" rows="5" class="w-full p-2 border rounded-md"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-accent text-white font-bold py-3 px-6 rounded-lg shadow-md bg-accent-hover transition duration-300">Gửi</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Cart Page -->
+        <section id="cart-page" class="hidden">
+             <h1 class="text-4xl font-bold text-center font-raleway mb-12">Giỏ Hàng Của Bạn</h1>
+             <div id="cart-content" class="bg-white p-8 rounded-lg shadow-lg">
+                 <!-- Cart items will be injected here -->
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-16 border-t">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">JEWELRY</h3>
+                    <p>Vẻ đẹp tinh xảo, giá trị vĩnh cửu.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Chính sách</h3>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="text-accent-hover">Chính sách bảo mật</a></li>
+                        <li class="mb-2"><a href="#" class="text-accent-hover">Chính sách đổi trả</a></li>
+                        <li class="mb-2"><a href="#" class="text-accent-hover">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Liên hệ</h3>
+                    <p>Email: support@jewelry.vn</p>
+                    <p>Hotline: (028) 3812 3456</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Theo dõi chúng tôi</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-accent-hover"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-accent-hover"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="text-accent-hover"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t mt-8 pt-4 text-center text-gray-500">
+                <p>&copy; 2024 JEWELRY. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Message Modal -->
+    <div id="message-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg shadow-xl text-center">
+            <p id="message-text" class="mb-4"></p>
+            <button id="close-modal-btn" class="bg-accent text-white font-bold py-2 px-6 rounded-lg bg-accent-hover">Đóng</button>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    /*
+    ==================================================================
+    == HƯỚNG DẪN CẬP NHẬT SẢN PHẨM ==
+    ==================================================================
+    Để thay đổi, thêm hoặc xóa sản phẩm, bạn chỉ cần chỉnh sửa danh sách `products` ngay bên dưới.
+    Đây là nơi chứa toàn bộ dữ liệu sản phẩm của website.
+
+    Mỗi sản phẩm là một đối tượng (object) trong dấu ngoặc nhọn `{}`, bao gồm các thông tin sau:
+
+    {
+        id: 1, // ID duy nhất cho mỗi sản phẩm, KHÔNG ĐƯỢC TRÙNG NHAU.
+        name: 'Tên sản phẩm', // Tên sẽ hiển thị trên web.
+        price: 5500000, // Giá sản phẩm, viết liền, không có dấu chấm hay phẩy.
+        image: 'https://.../hinh_anh.jpg', // Đường dẫn URL đến hình ảnh sản phẩm. Bạn có thể tải ảnh lên một dịch vụ hosting ảnh (như imgur.com, postimages.org) rồi dán link vào đây.
+        category: 'Dây chuyền', // Danh mục phải là một trong các giá trị sau: 'Dây chuyền', 'Nhẫn', 'Bông tai', 'Vòng tay'.
+        material: 'Vàng', // Chất liệu: 'Vàng', 'Bạc', 'Kim cương',...
+        featured: true // `true` nếu muốn sản phẩm xuất hiện ở mục "Sản Phẩm Nổi Bật", `false` (hoặc bỏ trống) nếu không.
+    }
+
+    - ĐỂ THÊM SẢN PHẨM MỚI:
+      Copy một khối `{...}` có sẵn (bao gồm cả dấu phẩy cuối cùng), dán vào cuối danh sách (ngay trước dấu `];`), và thay đổi thông tin cho sản phẩm mới.
+
+    - ĐỂ SỬA THÔNG TIN SẢN PHẨM:
+      Tìm sản phẩm bạn muốn sửa dựa vào `id` hoặc `name` và thay đổi các giá trị (ví dụ: `price`, `image`, `name`).
+
+    - ĐỂ XÓA SẢN PHẨM:
+      Xóa toàn bộ khối `{...}` của sản phẩm đó, bao gồm cả dấu phẩy ở cuối khối.
+    ==================================================================
+    */
+    const products = [
+        { id: 1, name: 'Dây Chuyền Vàng Họa Tiết', price: 5500000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP1', category: 'Dây chuyền', material: 'Vàng', featured: true },
+        { id: 2, name: 'Nhẫn Kim Cương Tinh Xảo', price: 9800000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP2', category: 'Nhẫn', material: 'Kim cương', featured: true },
+        { id: 3, name: 'Bông Tai Bạc Đính Đá', price: 1200000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP3', category: 'Bông tai', material: 'Bạc', featured: true },
+        { id: 4, name: 'Vòng Tay Vàng Trắng', price: 3500000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP4', category: 'Vòng tay', material: 'Vàng', featured: true },
+        { id: 5, name: 'Dây Chuyền Bạc Mặt Trăng', price: 950000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP5', category: 'Dây chuyền', material: 'Bạc' },
+        { id: 6, name: 'Nhẫn Bạc Nam Tính', price: 1500000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP6', category: 'Nhẫn', material: 'Bạc' },
+        { id: 7, name: 'Bông Tai Vàng Giọt Nước', price: 2800000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP7', category: 'Bông tai', material: 'Vàng' },
+        { id: 8, name: 'Vòng Tay Charm Bạc', price: 1800000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP8', category: 'Vòng tay', material: 'Bạc' },
+        { id: 9, name: 'Nhẫn Vàng Đơn Giản', price: 2200000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP9', category: 'Nhẫn', material: 'Vàng' },
+        { id: 10, name: 'Dây Chuyền Kim Cương', price: 8500000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP10', category: 'Dây chuyền', material: 'Kim cương' },
+        { id: 11, name: 'Bông Tai Kim Cương', price: 7500000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP11', category: 'Bông tai', material: 'Kim cương' },
+        { id: 12, name: 'Vòng Tay Da Phối Bạc', price: 750000, image: 'https://placehold.co/400x400/f8f8f8/EC4899?text=SP12', category: 'Vòng tay', material: 'Bạc' },
+    ];
+    let cart = [];
+
+    // --- ELEMENTS ---
+    const pages = document.querySelectorAll('main > section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const featuredProductsContainer = document.getElementById('featured-products');
+    const shopProductsContainer = document.getElementById('shop-products');
+    const productPageContainer = document.getElementById('product-page');
+    const cartButton = document.getElementById('cart-button');
+    const cartCount = document.getElementById('cart-count');
+    const cartPageContainer = document.getElementById('cart-page');
+    const cartContentContainer = document.getElementById('cart-content');
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    // Filter & Sort elements
+    const categoryFilter = document.getElementById('category-filter');
+    const priceFilter = document.getElementById('price-filter');
+    const priceValue = document.getElementById('price-value');
+    const materialFilterContainer = document.getElementById('material-filter');
+    const sortBy = document.getElementById('sort-by');
+    const productCountEl = document.getElementById('product-count');
+    const resetFiltersBtn = document.getElementById('reset-filters');
+
+    // Modal elements
+    const messageModal = document.getElementById('message-modal');
+    const messageText = document.getElementById('message-text');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    // --- FUNCTIONS ---
+
+    const formatCurrency = (amount) => {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    };
+    
+    const showMessage = (message) => {
+        messageText.textContent = message;
+        messageModal.classList.remove('hidden');
+    };
+
+    const hideMessage = () => {
+        messageModal.classList.add('hidden');
+    };
+
+    const switchPage = (pageId) => {
+        pages.forEach(page => page.classList.add('hidden'));
+        const activePage = document.getElementById(pageId + '-page');
+        if (activePage) {
+            activePage.classList.remove('hidden');
+        }
+        window.scrollTo(0, 0);
+        mobileMenu.classList.add('hidden');
+    };
+
+    const createProductCard = (product) => {
+        return `
+            <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group relative">
+                <a href="#" class="product-link" data-id="${product.id}">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover product-image">
+                </a>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg truncate">${product.name}</h3>
+                    <p class="accent-color font-semibold mt-2">${formatCurrency(product.price)}</p>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 bg-white bg-opacity-90 add-to-cart-btn">
+                    <button class="add-to-cart w-full bg-accent text-white font-bold py-2 px-4 rounded-lg bg-accent-hover transition duration-300" data-id="${product.id}">Thêm vào giỏ</button>
+                </div>
+            </div>
+        `;
+    };
+
+    const renderFeaturedProducts = () => {
+        if (!featuredProductsContainer) return;
+        const featured = products.filter(p => p.featured);
+        featuredProductsContainer.innerHTML = featured.map(createProductCard).join('');
+    };
+
+    const renderShopProducts = () => {
+        if (!shopProductsContainer) return;
+
+        // Filtering
+        const category = categoryFilter.value;
+        const price = priceFilter.value;
+        const selectedMaterials = [...materialFilterContainer.querySelectorAll('input:checked')].map(el => el.value);
+
+        let filteredProducts = products.filter(p => {
+            const categoryMatch = category === 'all' || p.category === category;
+            const priceMatch = p.price <= price;
+            const materialMatch = selectedMaterials.length === 0 || selectedMaterials.includes(p.material);
+            return categoryMatch && priceMatch && materialMatch;
+        });
+
+        // Sorting
+        const sortValue = sortBy.value;
+        if (sortValue === 'price-asc') {
+            filteredProducts.sort((a, b) => a.price - b.price);
+        } else if (sortValue === 'price-desc') {
+            filteredProducts.sort((a, b) => b.price - a.price);
+        } else { // newest (default by id)
+            filteredProducts.sort((a, b) => b.id - a.id);
+        }
+
+        shopProductsContainer.innerHTML = filteredProducts.map(createProductCard).join('');
+        productCountEl.textContent = `Hiển thị ${filteredProducts.length} sản phẩm`;
+    };
+
+    const renderProductPage = (productId) => {
+        const product = products.find(p => p.id === parseInt(productId));
+        if (!product) return;
+
+        productPageContainer.innerHTML = `
+            <div class="flex flex-col md:flex-row gap-12 bg-white p-8 rounded-lg shadow-lg">
+                <div class="w-full md:w-1/2">
+                    <img src="${product.image.replace('400x400', '600x600')}" alt="${product.name}" class="w-full rounded-lg shadow-md">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h1 class="text-4xl font-bold font-raleway mb-4">${product.name}</h1>
+                    <p class="text-3xl accent-color font-semibold mb-6">${formatCurrency(product.price)}</p>
+                    <p class="mb-6">Đây là mô tả chi tiết cho sản phẩm ${product.name}. Nó được làm từ ${product.material} cao cấp, với thiết kế độc đáo và tinh xảo, phù hợp cho mọi dịp đặc biệt.</p>
+                    <div class="flex items-center gap-4 mb-6">
+                        <label for="quantity">Số lượng:</label>
+                        <input type="number" id="quantity" value="1" min="1" class="w-20 p-2 border rounded-md text-center">
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white font-bold py-3 px-6 rounded-lg shadow-md bg-accent-hover transition duration-300" data-id="${product.id}">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+            <!-- Related Products -->
+            <div class="mt-16">
+                <h2 class="text-3xl font-bold text-center font-raleway mb-8">Sản Phẩm Liên Quan</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    ${products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4).map(createProductCard).join('')}
+                </div>
+            </div>
+        `;
+        switchPage('product');
+    };
+
+    const updateCart = () => {
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        renderCartPage();
+    };
+
+    const addToCart = (productId) => {
+        const product = products.find(p => p.id === parseInt(productId));
+        const quantityInput = document.getElementById('quantity');
+        const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+
+        const existingItem = cart.find(item => item.id === product.id);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push({ ...product, quantity: quantity });
+        }
+        updateCart();
+        showMessage(`${product.name} đã được thêm vào giỏ hàng!`);
+    };
+    
+    const renderCartPage = () => {
+        if (cart.length === 0) {
+            cartContentContainer.innerHTML = `
+                <p class="text-center text-gray-500">Giỏ hàng của bạn đang trống.</p>
+                <div class="text-center mt-6">
+                    <button class="bg-accent text-white font-bold py-3 px-6 rounded-lg shadow-md bg-accent-hover transition duration-300 nav-link" data-page="shop">Tiếp tục mua sắm</button>
+                </div>
+            `;
+            return;
+        }
+
+        const cartItemsHTML = cart.map(item => `
+            <div class="flex items-center justify-between py-4 border-b">
+                <div class="flex items-center gap-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-md">
+                    <div>
+                        <h3 class="font-bold">${item.name}</h3>
+                        <p class="text-sm text-gray-500">${formatCurrency(item.price)}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <p>SL: ${item.quantity}</p>
+                    <p class="font-semibold w-32 text-right">${formatCurrency(item.price * item.quantity)}</p>
+                    <button class="remove-from-cart text-red-500 hover:text-red-700" data-id="${item.id}"><i data-lucide="trash-2"></i></button>
+                </div>
+            </div>
+        `).join('');
+
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        cartContentContainer.innerHTML = `
+            ${cartItemsHTML}
+            <div class="mt-6 text-right">
+                <p class="text-xl font-bold">Tổng cộng: <span class="accent-color">${formatCurrency(totalPrice)}</span></p>
+                <button class="mt-4 bg-accent text-white font-bold py-3 px-8 rounded-lg shadow-md bg-accent-hover transition duration-300">Tiến hành thanh toán</button>
+            </div>
+        `;
+    };
+    
+    const populateFilters = () => {
+        const materials = [...new Set(products.map(p => p.material))];
+        materialFilterContainer.innerHTML = materials.map(m => `
+            <div class="flex items-center">
+                <input type="checkbox" id="material-${m}" value="${m}" class="h-4 w-4 rounded border-gray-300 accent-pink-600 focus:ring-pink-500">
+                <label for="material-${m}" class="ml-3 min-w-0 flex-1 text-gray-500">${m}</label>
+            </div>
+        `).join('');
+    };
+
+    // --- EVENT LISTENERS ---
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchPage(e.currentTarget.dataset.page);
+        });
+    });
+
+    document.body.addEventListener('click', (e) => {
+        if (e.target.closest('.product-link')) {
+            e.preventDefault();
+            renderProductPage(e.target.closest('.product-link').dataset.id);
+        }
+        if (e.target.closest('.add-to-cart')) {
+            e.preventDefault();
+            addToCart(e.target.closest('.add-to-cart').dataset.id);
+        }
+        if (e.target.closest('.remove-from-cart')) {
+            e.preventDefault();
+            const productId = parseInt(e.target.closest('.remove-from-cart').dataset.id);
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+    });
+
+    cartButton.addEventListener('click', () => switchPage('cart'));
+    mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    
+    // Filter and sort listeners
+    if (categoryFilter) {
+        [categoryFilter, sortBy].forEach(el => el.addEventListener('change', renderShopProducts));
+        priceFilter.addEventListener('input', () => {
+            priceValue.textContent = formatCurrency(priceFilter.value).replace(/\s/g, '');
+            renderShopProducts();
+        });
+        materialFilterContainer.addEventListener('change', renderShopProducts);
+        resetFiltersBtn.addEventListener('click', () => {
+            categoryFilter.value = 'all';
+            priceFilter.value = priceFilter.max;
+            priceValue.textContent = formatCurrency(priceFilter.max).replace(/\s/g, '');
+            [...materialFilterContainer.querySelectorAll('input:checked')].forEach(el => el.checked = false);
+            renderShopProducts();
+        });
+    }
+    
+    // Modal listeners
+    closeModalBtn.addEventListener('click', hideMessage);
+    messageModal.addEventListener('click', (e) => {
+        if (e.target === messageModal) {
+            hideMessage();
+        }
+    });
+
+    // --- INITIALIZATION ---
+    lucide.createIcons();
+    renderFeaturedProducts();
+    populateFilters();
+    renderShopProducts();
+    updateCart();
+});
+</script>
+</body>
+</html>
